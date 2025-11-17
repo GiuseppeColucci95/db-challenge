@@ -3,7 +3,7 @@
 ## Table name: `books`
 **Table columns**
 - id: (BIGINT) - PRIMARY KEY - AUTO INCREMENTS - NOT NULL
-- author_id (BIGINT) - FOREIGN KEY - NOT NULL
+- author_id: (BIGINT) - FOREIGN KEY - NOT NULL
 - name: VARCHAR(50) - NOT NULL
 - description: (TEXT) - NULL
 - width: (SMALLINT) - NULL
