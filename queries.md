@@ -19,3 +19,32 @@ GROUP BY posts.id
 
 4. Ordina gli utenti per il numero di media caricati (25)
 
+SELECT users.id, users.username, COUNT(medias.user_id) as numero_media 
+FROM users
+JOIN medias ON users.id = medias.user_id
+GROUP BY users.id
+ORDER BY numero_media DESC
+
+5. Ordina gli utenti per totale di likes ricevuti nei loro posts (25)
+
+SELECT users.id, users.username, COUNT(likes.user_id) as numero_likes
+FROM users
+JOIN likes ON users.id = likes.user_id
+GROUP BY users.id
+ORDER BY numero_likes DESC
+
+6. Seleziona tutti i post degli utenti tra i 20 e i 30 anni (49)
+
+SELECT *
+FROM posts
+JOIN users ON users.id = posts.user_id
+WHERE TIMESTAMPDIFF(YEAR, users.birthdate, posts.date) BETWEEN 20 AND 30
+
+7. Seleziona il numero di post e di media per ogni utente (25)
+
+SELECT users.id, users.username, COUNT(DISTINCT posts.id) AS numero_post, COUNT(DISTINCT medias.id) AS numero_media
+FROM users
+LEFT JOIN posts ON users.id = posts.user_id
+LEFT JOIN medias ON users.id = medias.user_id
+GROUP BY users.id
+ORDER BY users.id
